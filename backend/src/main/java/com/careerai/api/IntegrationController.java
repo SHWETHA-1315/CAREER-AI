@@ -21,7 +21,7 @@ public class IntegrationController {
     private final GoogleIdentityService identities;
     private final CareerProfileRepository profiles;
     @Value("${careerai.gemini-api-key:}") private String geminiApiKey;
-    @Value("${careerai.gemini-model:gemini-2.5-flash}") private String geminiModel;
+    @Value("${careerai.gemini-model:gemini-3.5-flash-lite}") private String geminiModel;
     @Value("${careerai.google-client-id:}") private String googleClientId;
 
     public IntegrationController(ObjectMapper json, GoogleIdentityService identities, CareerProfileRepository profiles) {
