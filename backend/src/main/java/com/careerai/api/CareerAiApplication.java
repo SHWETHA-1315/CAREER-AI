@@ -12,7 +12,8 @@ public class CareerAiApplication {
     @Bean WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
             @Override public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/api/**").allowedOrigins("http://localhost:5173").allowedMethods("GET", "POST", "OPTIONS");
+                registry.addMapping("/api/**").allowedOrigins("http://localhost:5173").allowedMethods("GET", "POST", "PUT", "OPTIONS")
+                        .allowedHeaders("Authorization", "Content-Type");
             }
         };
     }
