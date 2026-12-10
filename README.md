@@ -18,16 +18,18 @@ Open `http://localhost:8080`. The web client and Java API share one origin. A lo
 
 ## Deploy on Render
 
-Create a Docker Web Service from the repository root using `Dockerfile`. Add these service environment variables in Render:
+The repository includes `render.yaml` for a Docker web service and PostgreSQL database. The Blueprint connects the database to the service using Render's database reference. The current Blueprint uses free plans; Render's free PostgreSQL databases expire after 30 days, so upgrade the database before storing data you need to keep long term.
+
+Add these service environment variables in Render:
 
 - `GOOGLE_CLIENT_ID`: OAuth web client ID. Add the deployed Render domain to the authorized JavaScript origins in Google Cloud.
 - `GEMINI_API_KEY`: Gemini API key for resume rewriting, mock interview feedback, and roadmap generation.
-- `SPRING_DATASOURCE_URL`: PostgreSQL JDBC URL, for example `jdbc:postgresql://HOST:5432/DATABASE`.
+- `DATABASE_URL`: PostgreSQL connection URL. The Blueprint sets this from the linked Render database.
 - `SPRING_DATASOURCE_USERNAME`: database username.
 - `SPRING_DATASOURCE_PASSWORD`: database password.
 - `SPRING_DATASOURCE_DRIVER`: `org.postgresql.Driver`.
 
-Keep secrets in Render environment settings; do not commit them. PostgreSQL is required for persistent production profiles, resume reports, and roadmap progress. Without PostgreSQL the service falls back to in-memory H2, and data will be lost when the process restarts.
+Keep secrets in Render environment settings; do not commit them. PostgreSQL is required for persistent profiles, resume reports, and roadmap progress. Without a database URL the service falls back to in-memory H2, and data will be lost when the process restarts.
 
 ## Features
 
