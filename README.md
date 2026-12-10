@@ -24,6 +24,7 @@ Add these service environment variables in Render:
 
 - `GOOGLE_CLIENT_ID`: OAuth web client ID. Add the deployed Render domain to the authorized JavaScript origins in Google Cloud.
 - `GEMINI_API_KEY`: Gemini API key for resume rewriting, mock interview feedback, and roadmap generation.
+- `GEMINI_MODEL`: optional; defaults to `gemini-3.5-flash-lite`.
 - `DATABASE_URL`: PostgreSQL connection URL. The Blueprint sets this from the linked Render database.
 - `SPRING_DATASOURCE_USERNAME`: database username.
 - `SPRING_DATASOURCE_PASSWORD`: database password.
